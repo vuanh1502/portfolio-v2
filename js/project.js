@@ -25,7 +25,7 @@
       title: 'Wikex Exchange',
       accent: '#f9bb3a',
       logo: ['wikex', 476, 106],
-      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam. This redesign adapts it to an older audience, real-world assets and stricter identity checks.',
+      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam.',
       field: 'Trading Platform',
       tabs: [
         { label: 'Web design', slug: 'web', subs: [
@@ -522,6 +522,19 @@
     tabsEl.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
   }
 
+  // Context and role join Intro and Field at the top of the page
+  if (study) {
+    var meta = document.querySelector('.pj-intro__meta');
+    meta.parentNode.parentNode.classList.add('pj-intro--study');
+    [['Context', study.context], ['My role', study.role]].forEach(function (row) {
+      if (!row[1]) return;
+      var item = el('div', 'cs__about');
+      item.appendChild(el('dt', '', row[0]));
+      row[1].forEach(function (p) { item.appendChild(el('dd', '', p)); });
+      meta.appendChild(item);
+    });
+  }
+
   // One card holding one or more [label, paragraphs] rows
   function studyBlock(rows) {
     var block = el('section', 'cs__block');
@@ -568,13 +581,10 @@
     return card;
   }
 
-  // Context, role, decisions, comparisons, outcome. Parts without content are left out.
+  // Decisions, comparisons, outcome. Context and role sit in the page intro (see below).
   function studyView(cs) {
     var wrap = el('article', 'cs');
     wrap.appendChild(el('p', 'cs__lead', cs.lead));
-    var about = [['Context', cs.context]];
-    if (cs.role) about.push(['My role', cs.role]);
-    wrap.appendChild(studyBlock(about));
     cs.decisions.forEach(function (d) {
       wrap.appendChild(studyCard(d, [['The tension', d.tension], ['The choice', d.choice], ['The trade-off', d.cost]], 'h2'));
     });
