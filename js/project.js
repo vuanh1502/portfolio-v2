@@ -66,11 +66,12 @@
           { label: 'KYC', sections: [
             { switch: [
               { label: 'KYC - Document Verification', steps: true, items: [['kyc-doc1', 1600, 952, 'Get verified to secure your account'], ['kyc-doc2', 1600, 952, 'Document Verification'], ['kyc-doc3', 1600, 952, 'Upload your ID document'], ['kyc-doc4', 1600, 952, 'Upload your ID document']] },
-              { label: 'KYC - Liveness Check', steps: true, items: [['kyc-live1', 1600, 952, 'Verify with Current Device'], ['kyc-live2', 1600, 952, 'Liveness Check'], ['kyc-live3', 1600, 952, 'Liveness Check Successful'], ['kyc-live4', 1600, 952, 'Liveness Check Unsuccessful']] }
+              { label: 'KYC - Liveness Check', steps: true, items: [['kyc-live1', 1600, 952, 'Verify with Current Device'], ['kyc-live2', 1600, 952, 'Liveness Check'], ['kyc-live3', 1600, 952, 'Liveness Check Successful'], ['kyc-live4', 1600, 952, 'Liveness Check Unsuccessful']] },
+              { label: 'KYC - Personal Information', steps: true, items: [['kycadv-1', 1652, 1068, 'Confirm Information'], ['kyc-info2', 1600, 1034, 'Employment status'], ['kyc-info3', 1600, 1034, 'Work industry'], ['kycadv-2', 1652, 1068, 'Under Review']] }
             ] },
             { label: 'Responsive', tabs: true, items: [['kyc-docr1', 492, 1066, 'Get verified to secure your account'], ['kyc-docr2', 492, 1066, 'Document Verification'], ['kyc-docr3', 492, 1066, 'Upload your ID document'], ['kyc-liver1', 492, 1066, 'Liveness Check'], ['kyc-liver2', 492, 1066, 'Liveness Check Successful'], ['kyc-liver3', 492, 1066, 'Liveness Check Unsuccessful']] },
-            { label: 'Advanced KYC - Web', tabs: true, items: [['kycadv-1', 1652, 1068, 'Confirm Information'], ['kycadv-2', 1652, 1068, 'Under Review']] },
-            { label: 'Advanced KYC - Responsive', tabs: true, items: [['kycadv-3', 750, 1624, 'Confirm Information - Step 1'], ['kycadv-4', 750, 1624, 'Confirm Information - Step 2'], ['kycadv-5', 750, 1624, 'Confirm Information - Step 3'], ['kycadv-6', 750, 1624, 'Under Review']] }
+            { label: 'Advanced KYC - Web', tabs: true, items: [['kycadv-w1', 1600, 1034, 'Step 1 - Residential address'], ['kycadv-w2', 1600, 1034, 'Step 2 - Choose a document'], ['kycadv-w3', 1600, 1034, 'Step 3 - Upload your document'], ['kycadv-2', 1652, 1068, 'Under Review']] },
+            { label: 'Advanced KYC - Responsive', tabs: true, items: [['kycadv-3', 750, 1624, 'Step 1 - Residential address'], ['kycadv-4', 750, 1624, 'Step 1 - Address filled in'], ['kycadv-5', 750, 1624, 'Step 2 - Choose a document'], ['kycadv-7', 613, 1624, 'Step 3 - Upload your document'], ['kycadv-6', 750, 1624, 'Under Review']] }
           ] }
         ] },
         { label: 'Mobile design', slug: 'mobile', subs: [

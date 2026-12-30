@@ -1,8 +1,5 @@
 /* Case study tab on the project pages. Content: js/case-studies.js */
 .cs {
-  /* Card text starts on the same line as the Intro text above the tabs:
-     logo 302 + gap 40, minus card border 1, padding 32 and column gap 32 */
-  --cs-col: 277px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -27,7 +24,9 @@
   background: var(--card-01);
   border: 1px solid var(--line);
 }
-.cs__row { display: grid; grid-template-columns: var(--cs-col) minmax(0, 1fr); gap: 32px; }
+/* Same three columns as .cs__why, so the text starts on the second one */
+.cs__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cs__row .cs__text { grid-column: span 2; }
 .cs__label { margin: 0; font: 600 20px/28px var(--f-display); }
 .cs__text { display: flex; flex-direction: column; gap: 16px; max-width: 68ch; }
 .cs__text p { font: 400 16px/26px var(--f-body); }
@@ -44,7 +43,7 @@
 /* Opens the before/after part */
 .cs__heading { margin: 0; padding: 40px 0 8px; font: 600 30px/38px var(--f-display); text-wrap: balance; }
 .cs__title { margin: 0; max-width: 26em; font: 600 26px/34px var(--f-display); text-wrap: balance; }
-.cs__why { display: grid; grid-template-columns: var(--cs-col) repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0; }
+.cs__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
 .cs__why dt { margin-bottom: 8px; font: 600 14px/20px var(--f-body); color: var(--text-04); }
 .cs__why dd { margin: 0; font: 400 16px/26px var(--f-body); }
 
@@ -76,6 +75,7 @@
   .cs__top { grid-template-columns: 1fr; gap: 28px; }
   .cs__about { max-width: 68ch; padding-right: 0; }
   .cs__row { grid-template-columns: 1fr; gap: 12px; }
+  .cs__row .cs__text { grid-column: auto; }
   .cs__why { grid-template-columns: 1fr; gap: 24px; }
   .cs__why dd { max-width: 68ch; }
 }
