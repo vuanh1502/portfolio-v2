@@ -100,11 +100,9 @@
         <img class="mascot__head mascot__head--2" src="assets/intro/head-2.png" alt="" width="618" height="574">
         <img class="mascot__head mascot__head--1" src="assets/intro/head-1.png" alt="" width="470" height="574">
         <!-- Hover lens: reveals head 1 inside a small circle that follows the cursor -->
-        <!-- Magnifier: a glass that follows the cursor and shows head 1 enlarged -->
         <div class="mascot__lens" aria-hidden="true">
           <div class="mascot__zoom"><img src="assets/intro/head-1.png" alt="" width="470" height="574"></div>
         </div>
-        <span class="mascot__glass" aria-hidden="true"></span>
         <!-- Pixel squares that cover head 1 before head 2 appears (filled by JS) -->
         <div class="mascot__pixels" aria-hidden="true"></div>
       </div>
@@ -114,7 +112,7 @@
       </button>
     </div>
 
-    <!-- Project folders: bottom left on wide screens, a row under Next on phones -->
+    <!-- Project folders: one large row under Next (swipes sideways on phones) -->
     <nav class="intro__folders" aria-label="Featured projects">
       <a class="folder intro__folder" href="project.html?p=wikex" data-project="wikex" data-art="a" aria-label="Open Wikex Exchange project">
         <span class="folder__type">Web/App</span>

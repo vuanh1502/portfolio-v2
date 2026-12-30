@@ -509,6 +509,68 @@
     art.append(bar1, bar2);
 
     folder.prepend(art);
+
+    if (lite) return;                  // the intro folders open a banner instead (below)
+
+    // a real screen of the project, seen only through the soft lens under the pointer
+    var lens = document.createElement('span');
+    lens.className = 'folder__lens';
+    lens.setAttribute('aria-hidden', 'true');
+    lens.append(img('assets/folders/previews/' + p + '.webp', ''));
+    folder.append(lens);
+
+    function peek(e) {
+      var box = lens.getBoundingClientRect();
+      // keep the whole circle inside the folder, clear of the project name
+      var r = folder.clientWidth * .24;
+      var keep = function (v, size) { return Math.max(r, Math.min(size - r, v)) + 'px'; };
+      lens.style.setProperty('--mx', keep(e.clientX - box.left, box.width));
+      lens.style.setProperty('--my', keep(e.clientY - box.top, box.height));
+      folder.classList.add('is-peeking');
+    }
+    function unpeek() { folder.classList.remove('is-peeking'); }
+    folder.addEventListener('pointerenter', peek);
+    folder.addEventListener('pointermove', peek);
+    folder.addEventListener('pointerleave', unpeek);
+    folder.addEventListener('pointercancel', unpeek);
+    // keyboard: the lens opens in the middle
+    folder.addEventListener('focus', function () {
+      if (!folder.matches(':focus-visible')) return;
+      lens.style.removeProperty('--mx');
+      lens.style.removeProperty('--my');
+      folder.classList.add('is-peeking');
+    });
+    folder.addEventListener('blur', unpeek);
+  });
+
+  /* ---------- intro folders: the project banner opens above the row ---------- */
+  var folderRow = document.querySelector('.intro__folders');
+  folderRow.querySelectorAll('.intro__folder').forEach(function (folder) {
+    var banner = img('assets/folders/banners/' + folder.dataset.project + '.webp', 'intro__banner');
+    banner.width = banner.height = 1200;
+    banner.setAttribute('aria-hidden', 'true');
+    folderRow.append(banner);
+
+    function open() {
+      // it grows out of the folder it belongs to
+      var f = folder.getBoundingClientRect(), r = folderRow.getBoundingClientRect();
+      banner.style.setProperty('--from', (f.left + f.width / 2 - r.left - r.width / 2) + 'px');
+      banner.classList.add('is-open');
+      intro.classList.add('is-showing');
+    }
+    function close() {
+      banner.classList.remove('is-open');
+      if (!folderRow.querySelector('.is-open')) intro.classList.remove('is-showing');
+    }
+    folder.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') open(); });
+    folder.addEventListener('pointerleave', close);
+    folder.addEventListener('focus', function () { if (folder.matches(':focus-visible')) open(); });
+    folder.addEventListener('blur', close);
+  });
+  // coming back with the browser's Back button: start closed
+  window.addEventListener('pageshow', function () {
+    folderRow.querySelectorAll('.is-open').forEach(function (b) { b.classList.remove('is-open'); });
+    intro.classList.remove('is-showing');
   });
 
   /* ---------- software tools: violet copy of each logo for light mode hover ---------- */
