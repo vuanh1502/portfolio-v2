@@ -533,7 +533,7 @@
     },
     vpay: {
       image: 'assets/popups/vpay.png',
-      alt: 'VPay — P2P personal overseas remittance. A modern digital money transfer app supporting fast sending and receiving of funds, convenient payments, and easy transaction management. Mobile App, Admin OMS.',
+      alt: 'VPay — P2P personal overseas remittance. A modern digital money transfer app supporting fast sending and receiving of funds, convenient payments, and easy transaction management. Mobile App, Admin CMS.',
       href: 'project.html?p=vpay',
       cta: { x: 9.3, y: 54.6, w: 12.6, h: 6 }
     },
@@ -625,6 +625,14 @@
     });
   });
   cv.querySelector('.cv__close').addEventListener('click', function () { cv.close(); });
+  // "View my portfolio" closes the resume and shows the project folders
+  cv.querySelector('.cv__portfolio').addEventListener('click', function (e) {
+    e.preventDefault();
+    var quests = document.querySelector('.card--quests');
+    lastFocus = quests.querySelector('.folder');
+    cv.close();
+    quests.scrollIntoView({ block: 'center' });
+  });
   cv.addEventListener('click', function (e) { if (e.target === cv) cv.close(); });
   cv.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
   // If the resume image is missing, say so instead of showing a broken image
@@ -792,7 +800,7 @@
   /* ---------- contact tooltips and copy ---------- */
   var CONTACTS = {
     linkedin: { title: 'LinkedIn', value: 'Anh Hue', hint: 'linkedin.com/in/anh-hue · click to open' },
-    behance: { title: 'Behance', value: 'Vũ Anh', hint: null },
+    behance: { title: 'Behance', value: 'Vũ Anh', hint: 'behance.net/vunguyenhue101 · click to open' },
     phone: { title: 'Phone · Zalo', value: '(+84) 83 6337 924', hint: 'Click to copy the number' },
     mail: { title: 'Email', value: 'vunguyenhueanh.gl@gmail.com', hint: 'Click to copy the email' }
   };
