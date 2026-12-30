@@ -264,24 +264,17 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   .intro { --fw: 190px; }
   .intro__folders { gap: 20px; }
 }
-/* Phone: no side details; swipe the row sideways, the next folder peeks in */
+/* Phone: no side details; all three folders fit across the screen */
 @media (max-width: 640px) {
-  .intro { --fw: 160px; }
-  .intro__side,
-  .intro__banner { display: none; }
-  .intro__folders {
-    justify-content: flex-start;
-    gap: 16px;
-    /* room above for the hover tab, which rises out of the folder */
-    padding-top: 36px;
-    margin-top: -36px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
-  }
-  .intro__folders::-webkit-scrollbar { display: none; }
-  .intro__folder { scroll-snap-align: start; }
+  .intro { --fw: min(150px, (100vw - 2 * var(--gutter) - 20px) / 3); }
+  .intro__side { display: none; }
+  .intro__folders { gap: 10px; }
+  .intro__banner { --size: min(100vw - 24px, 58svh, 480px); }
+  .folder.intro__folder .folder__type,
+  .folder.intro__folder .folder__year { font-size: 9px; }
+  /* long names break onto a second line instead of leaving the folder */
+  .folder.intro__folder .folder__name { left: 10%; bottom: 21%; font-size: 11px; line-height: 1.1; white-space: normal; }
+  .folder.intro__folder .folder__tags { font-size: clamp(8.5px, 8.6cqw, 11px); }
 }
 
 .intro__main {

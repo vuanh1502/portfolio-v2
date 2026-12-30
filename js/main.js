@@ -547,7 +547,7 @@
   var folderRow = document.querySelector('.intro__folders');
   folderRow.querySelectorAll('.intro__folder').forEach(function (folder) {
     var banner = img('assets/folders/banners/' + folder.dataset.project + '.webp', 'intro__banner');
-    banner.width = banner.height = 600;
+    banner.width = banner.height = 1200;
     banner.setAttribute('aria-hidden', 'true');
     folderRow.append(banner);
 
