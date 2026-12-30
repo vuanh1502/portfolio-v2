@@ -215,13 +215,17 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 3.5vh, 48px);
+  gap: clamp(8px, 2.6vh, 32px);
   /* shrink with the height left under the date so short windows still fit all three */
-  width: clamp(64px, min(9vw, (100svh - 430px) / 2.55), 170px);
+  width: clamp(72px, min(9vw, (100svh - 510px) / 2.55), 170px);
 }
 .folder.intro__folder { display: block; color: #141414; }
 .folder.intro__folder .folder__art { filter: none; }
-.folder.intro__folder .folder__tags { color: #646464; }
+/* small folders: the preview and the name say enough */
+.folder.intro__folder .folder__type,
+.folder.intro__folder .folder__year,
+.folder.intro__folder .folder__tags { display: none; }
+.folder.intro__folder .folder__name { margin-top: 6px; font-size: 12px; line-height: 16px; white-space: nowrap; }
 .folder.intro__folder .art-bar { background: #595959; }
 
 /* Tablet: the side details stay, smaller (Figma 810 frame) */
@@ -233,7 +237,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   .intro__month { font-size: 14px; line-height: 20px; }
   .intro__motto { width: 150px; font-size: 14px; line-height: 20px; }
   .intro__plus { width: 14px; height: 14px; }
-  .intro__folders { left: 32px; bottom: 76px; width: clamp(64px, (100svh - 430px) / 2.55, 160px); }
+  .intro__folders { left: 32px; bottom: 76px; width: clamp(72px, (100svh - 510px) / 2.55, 160px); }
 }
 /* Phone: no side details; the folders sit in a row under the Next button */
 @media (max-width: 640px) {
@@ -249,6 +253,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
     align-self: stretch;
   }
   .intro__folder { flex: 1 1 0; max-width: 120px; }
+  .folder.intro__folder .folder__name { white-space: normal; }
 }
 @media (min-width: 380px) and (max-width: 640px) { .intro__folders { margin-left: auto; margin-right: auto; width: calc(100% - 32px); } }
 
@@ -657,31 +662,58 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 /* ---- Active quests ---- */
 .folders {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 180px));
-  justify-content: space-between;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
   gap: 16px;
   padding: var(--sp-4) 0;
 }
+/* The folder drawing with a preview of the project inside; name and tags sit under it,
+   at a fixed size, so they stay readable however small the folder gets */
 .folder {
   position: relative;
   width: 100%;
-  aspect-ratio: 180 / 133.75;
   container-type: inline-size;
-  text-align: right;
-  color: #fff;
-  transition: transform .2s;
+  text-align: left;
+  color: var(--text-01);
+  --pj: var(--text-01);
 }
-.folder > span { position: absolute; font-size: 5.556cqw; line-height: 5.556cqw; text-transform: uppercase; transition: color .2s, opacity .2s; }
+.folder[data-project="wikex"] { --pj: var(--wikex); }
+.folder[data-project="vpay"] { --pj: #ff7a21; }
+.folder[data-project="antarctic"] { --pj: #8f9bff; }
+.folder[data-project="lppm"] { --pj: #7c88ff; }
+:root[data-theme="light"] .folder[data-project="wikex"],
+.folder.intro__folder[data-project="wikex"] { --pj: #8f6000; }
+:root[data-theme="light"] .folder[data-project="vpay"],
+.folder.intro__folder[data-project="vpay"] { --pj: #b84700; }
+:root[data-theme="light"] .folder[data-project="antarctic"],
+.folder.intro__folder[data-project="antarctic"] { --pj: #4a55e0; }
+:root[data-theme="light"] .folder[data-project="lppm"] { --pj: #3444f7; }
 .folder::before,
 .folder::after { content: none; }
+.folder > span { display: block; transition: color .2s, opacity .2s; }
+.folder > .folder__box { position: relative; aspect-ratio: 180 / 133.75; }
 .folder__art { position: absolute; inset: 0; filter: var(--art-filter); }
 .folder__art img { position: absolute; transition: opacity .2s; }
-.folder__type { left: 3.13%; top: 2.14%; text-align: left; }
-.folder__year { right: 4.17%; top: 11.63%; }
-.folder__name { right: 4.17%; top: 74.13%; font-size: 5.833cqw !important; white-space: nowrap; }
-.folder__tags { right: 4.17%; top: 86.7%; font-size: 5cqw !important; text-transform: capitalize !important; color: var(--text-04); white-space: nowrap; }
+.folder__preview {
+  position: absolute;
+  left: 11.5%;
+  top: 26%;
+  width: 84%;
+  height: 66%;
+  object-fit: cover;
+  object-position: top;
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 95.5% 100%, 0 100%);
+  transition: transform .25s;
+}
+.folder > .folder__type,
+.folder > .folder__year { position: absolute; font-size: max(10px, 5.556cqw); line-height: 1; text-transform: uppercase; }
+/* the drawing is 74.306cqw tall, so these are % of it */
+.folder__type { left: 3.13%; top: calc(74.306cqw * .02); }
+.folder__year { right: 4.17%; top: calc(74.306cqw * .125); }
+.folder > .folder__name { margin-top: 10px; font: 600 14px/20px var(--f-body); text-transform: uppercase; }
+.folder > .folder__tags { margin-top: 2px; font: 400 12px/18px var(--f-body); text-transform: capitalize; color: var(--text-04); }
 
-/* Light theme: folder text sits on light art */
+/* Light theme and the light intro: the year sits on light art */
 :root[data-theme="light"] .folder { color: #141414; }
 
 /* ---- Software tools ---- */
@@ -817,19 +849,12 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   .folder:hover .art-hov { opacity: 1; }
   .folder:hover .folder__art { filter: none; }
   .folder:hover .folder__type { opacity: 0; }
-  .folder:hover .folder__name { font-weight: 700; }
-  .folder[data-project="wikex"]:hover .folder__name,
+  .folder:hover .folder__name { color: var(--pj); }
+  .folder:hover .folder__preview { transform: translateY(-5%); }
   .folder[data-project="wikex"]:hover .folder__year { color: var(--wikex); }
-  .folder[data-project="wikex"]:hover .folder__tags { color: #666563; }
-  .folder[data-project="vpay"]:hover .folder__name,
   .folder[data-project="vpay"]:hover .folder__year { color: #fff; }
-  .folder[data-project="vpay"]:hover .folder__tags { color: #ffd600; }
-  .folder[data-project="antarctic"]:hover .folder__name,
   .folder[data-project="antarctic"]:hover .folder__year { color: #fff; }
-  .folder[data-project="antarctic"]:hover .folder__tags { color: #e7e7e7; }
-  .folder[data-project="lppm"]:hover .folder__name { color: #0d1a59; }
-  .folder[data-project="lppm"]:hover .folder__year,
-  .folder[data-project="lppm"]:hover .folder__tags { color: #949494; }
+  .folder[data-project="lppm"]:hover .folder__year { color: #949494; }
 
   /* Playground */
   .card--play:hover .play__title {
@@ -911,19 +936,12 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   .folder.is-tap .art-hov { opacity: 1; }
   .folder.is-tap .folder__art { filter: none; }
   .folder.is-tap .folder__type { opacity: 0; }
-  .folder.is-tap .folder__name { font-weight: 700; }
-  .folder[data-project="wikex"].is-tap .folder__name,
+  .folder.is-tap .folder__name { color: var(--pj); }
+  .folder.is-tap .folder__preview { transform: translateY(-5%); }
   .folder[data-project="wikex"].is-tap .folder__year { color: var(--wikex); }
-  .folder[data-project="wikex"].is-tap .folder__tags { color: #666563; }
-  .folder[data-project="vpay"].is-tap .folder__name,
   .folder[data-project="vpay"].is-tap .folder__year { color: #fff; }
-  .folder[data-project="vpay"].is-tap .folder__tags { color: #ffd600; }
-  .folder[data-project="antarctic"].is-tap .folder__name,
   .folder[data-project="antarctic"].is-tap .folder__year { color: #fff; }
-  .folder[data-project="antarctic"].is-tap .folder__tags { color: #e7e7e7; }
-  .folder[data-project="lppm"].is-tap .folder__name { color: #0d1a59; }
-  .folder[data-project="lppm"].is-tap .folder__year,
-  .folder[data-project="lppm"].is-tap .folder__tags { color: #949494; }
+  .folder[data-project="lppm"].is-tap .folder__year { color: #949494; }
 
   /* Playground */
   .card--play.is-tap .play__title {
@@ -1062,6 +1080,8 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   :root { --gutter: 80px; }
   .bento { --bento-pad: var(--gutter); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .row-top > .card--invite { flex-basis: 48%; }
+  /* two per row, so each preview is large enough to recognise */
+  .folders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .nav__title { font-size: 34px; }
 }
 
@@ -1091,7 +1111,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
       "invite   exp"
       "play     play";
   }
-  .folders { grid-template-columns: repeat(2, minmax(0, 120px)); row-gap: 32px; padding: 0; }
+  .folders { gap: 24px 16px; padding: 0; }
   .card--quests { gap: 20px; }
   .card--tools { min-height: 0; padding: 16px 12px; gap: 16px; }
   .tools { gap: 6px; }
@@ -1123,7 +1143,6 @@ h1, h2, p { margin: 0; font-weight: inherit; }
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "bio" "quests" "training" "invite" "exp" "play";
   }
-  .folders { grid-template-columns: repeat(2, minmax(0, 130px)); }
   .card--play .play__title { font-size: clamp(32px, 11vw, 48px); line-height: 1; }
 
   /* Intro, 375 design: brand only on top, footer keeps one row */
