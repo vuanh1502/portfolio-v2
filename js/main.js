@@ -510,6 +510,8 @@
 
     folder.prepend(art);
 
+    if (lite) return;                  // the intro folders open a banner instead (below)
+
     // a real screen of the project, seen only through the soft lens under the pointer
     var lens = document.createElement('span');
     lens.className = 'folder__lens';
@@ -539,6 +541,36 @@
       folder.classList.add('is-peeking');
     });
     folder.addEventListener('blur', unpeek);
+  });
+
+  /* ---------- intro folders: the project banner opens above the row ---------- */
+  var folderRow = document.querySelector('.intro__folders');
+  folderRow.querySelectorAll('.intro__folder').forEach(function (folder) {
+    var banner = img('assets/folders/banners/' + folder.dataset.project + '.webp', 'intro__banner');
+    banner.width = banner.height = 600;
+    banner.setAttribute('aria-hidden', 'true');
+    folderRow.append(banner);
+
+    function open() {
+      // it grows out of the folder it belongs to
+      var f = folder.getBoundingClientRect(), r = folderRow.getBoundingClientRect();
+      banner.style.setProperty('--from', (f.left + f.width / 2 - r.left - r.width / 2) + 'px');
+      banner.classList.add('is-open');
+      intro.classList.add('is-showing');
+    }
+    function close() {
+      banner.classList.remove('is-open');
+      if (!folderRow.querySelector('.is-open')) intro.classList.remove('is-showing');
+    }
+    folder.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') open(); });
+    folder.addEventListener('pointerleave', close);
+    folder.addEventListener('focus', function () { if (folder.matches(':focus-visible')) open(); });
+    folder.addEventListener('blur', close);
+  });
+  // coming back with the browser's Back button: start closed
+  window.addEventListener('pageshow', function () {
+    folderRow.querySelectorAll('.is-open').forEach(function (b) { b.classList.remove('is-open'); });
+    intro.classList.remove('is-showing');
   });
 
   /* ---------- software tools: violet copy of each logo for light mode hover ---------- */
