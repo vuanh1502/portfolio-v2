@@ -10,13 +10,21 @@ window.CASE_STUDIES = {
   wikex: {
     lead: 'Redesigning a Gen Z crypto exchange for an older audience, real-world assets and stricter identity checks.',
     context: [
-      'Wikex is a crypto exchange built in Vietnam. The first version was made for Gen Z. The company was focused on getting the exchange built, entering it in competitions and attracting users.',
-      'The new version had a different job. The target audience became older, the business expanded into tokenizing real-world assets (RWA), and identity checks had to be stricter. The interface had to show all three.'
+      'Wikex began with an ambition: a crypto exchange made by Vietnamese people that everyone could trust, and that could one day lead the field. The first version was made for Gen Z, while the company focused on building the exchange, entering it in competitions and attracting users.',
+      'The new version had a different job. The target audience became older, the business expanded into tokenizing real-world assets (RWA), and identity checks had to be stricter. To earn trust, the interface had to show all three.'
     ],
     role: [
       'I worked on the redesign with another designer. I led identity verification (KYC) and the CMS. We shared the landing page, Spot trading, Profile, Wallet, Deposit and Withdraw, and the design system.'
     ],
     decisions: [
+      {
+        title: 'Redesign the whole interface, not just the colors',
+        tension: 'The green version was drawn for Gen Z and did not look professional enough for the new audience. On an exchange, green also means buy and price up, so the Deposit button, the Buy button, the links and a rising price all looked alike. A new color alone would not have fixed the crowded pages behind it.',
+        choice: 'The whole UI changed, from the landing page and login to KYC, trading, profile and wallet. The brand moved to amber, so green and red are left to the market, and the layouts were simplified along the way. The message changed too: the login page went from \u201cTake Wikex to the future generation\u201d to \u201cCreating the digital asset era\u201d.',
+        cost: 'Every screen had to be redrawn, and people who knew the green version had to learn a new one. Amber is also light on a white background. It works as a button fill with dark text, but it is weak for small links, which matters more with an older audience.',
+        screens: [['old-login', 1000, 640, 'Before: the future generation'], ['sign-in1', 1600, 952, 'After: the digital asset era']],
+        more: ['See all sign-in screens', 'web', 'Sign In/Sign Up']
+      },
       {
         title: 'Verify in two levels, one thing at a time',
         tension: 'The first version mentioned a second level, but its KYC page offered a person only one flow: choose a document, upload it, scan your face, verified. The new version had to check people more thoroughly, which risks a longer and more tiring form.',
@@ -28,14 +36,6 @@ window.CASE_STUDIES = {
           ['old-kyc-done', 1440, 931, 'Before: verified as soon as the flow ends'], ['kycadv-2', 1652, 1068, 'After: sent to a reviewer, with a time estimate']
         ],
         more: ['See all KYC screens', 'web', 'KYC']
-      },
-      {
-        title: 'Give the brand a color the market does not use',
-        tension: 'The green version was drawn for Gen Z and did not look professional enough for the new audience. On an exchange, green also means buy and price up, so the Deposit button, the Buy button, the links and a rising price all looked alike.',
-        choice: 'The brand moved to amber. On the new trading screen, amber marks Wikex and actions such as Deposit, while green and red are left to the market. The message changed with it: the login page went from \u201cTake Wikex to the future generation\u201d to \u201cCreating the digital asset era\u201d.',
-        cost: 'Amber is light on a white background. It works as a button fill with dark text, but it is weak for small links, which matters more with an older audience.',
-        screens: [['old-login', 1000, 640, 'Before: the future generation'], ['sign-in1', 1600, 952, 'After: the digital asset era']],
-        more: ['See all sign-in screens', 'web', 'Sign In/Sign Up']
       },
       {
         title: 'Explain real-world assets before selling the exchange',
