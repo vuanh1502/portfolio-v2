@@ -269,7 +269,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   --r: 0px;
   --zoom: 1.4;
   position: relative;
-  width: clamp(130px, 21svh, 240px);
+  width: clamp(200px, 36svh, 420px);
   aspect-ratio: 617.6 / 574;
   cursor: none;
   touch-action: none;          /* a finger can hold and drag the lens across the head */
@@ -310,7 +310,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 }
 /* Paper disc behind head 1 so the robot does not show through the glass */
 .mascot__zoom::before { content: ""; position: absolute; inset: -40%; background: #fff; }
-.mascot.is-peeking { --r: 48px; }
+.mascot.is-peeking { --r: clamp(52px, 9svh, 88px); }
 
 /* Boot: head 1 shows, pixel squares climb up and cover it, then head 2
    appears underneath with a light water ripple (timing lives in main.js) */
@@ -1148,7 +1148,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   .intro__brand { font-size: 15px; }
   .intro__tagline { display: none; }
   .intro__main { padding: 8px 16px 32px; }
-  .mascot { width: clamp(130px, 26svh, 240px); }
+  .mascot { width: clamp(180px, 32svh, 300px); }
   .intro__hello { font-size: 14px; line-height: 20px; }
   .btn-next { padding: 8px 10px; }       /* 44px tall for a thumb */
   .intro__quote, .intro__badge { padding: 2px 8px; }
@@ -1159,7 +1159,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 
 @media (max-width: 1100px) and (min-width: 641px) {
   .intro__main { padding: 0 180px 40px; }   /* room for the side details */
-  .mascot { width: clamp(150px, 24svh, 300px); }
+  .mascot { width: clamp(200px, 34svh, 380px); }
   .intro__quote span:not(.ring-icon) { font-size: 9px; }
 }
 
