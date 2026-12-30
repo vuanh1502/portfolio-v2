@@ -7,16 +7,15 @@
   flex-direction: column;
   gap: 24px;
 }
-/* Context and My role, under Intro and Field at the top of the page */
-/* Right padding and gap match the cards below, so My role lines up with their last column */
-.pj-intro--study .pj-intro__text { flex: 1; max-width: none; padding-right: 33px; }
-.pj-intro--study .pj-intro__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
-.pj-intro--study .pj-intro__meta > div:not(.cs__about) { grid-column: 1 / -1; }
+/* Headline left, Context and My role right. The halves match the image pairs in the cards below */
+.cs__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 0 16px; }
+.cs__about { display: flex; flex-direction: column; gap: 24px; margin: 0; padding-right: 33px; }
+.cs__about dt { margin-bottom: 8px; font: 400 14px/20px var(--f-body); color: var(--text-04); }
+.cs__about dd { margin: 0; font: 400 16px/26px var(--f-body); }
 .cs__about dd + dd { margin-top: 12px; }
-
 .cs__lead {
   max-width: 24em;
-  padding: 24px 0 16px;
+  padding-right: 24px;
   font: 600 36px/44px var(--f-display);
   text-wrap: balance;
 }
@@ -74,15 +73,16 @@
 .cs__more:hover { color: var(--br-03); border-color: currentColor; }
 
 @media (max-width: 1100px) {
-  .pj-intro--study .pj-intro__text { padding-right: 0; }
-  .pj-intro--study .pj-intro__meta { grid-template-columns: 1fr; }
+  .cs__top { grid-template-columns: 1fr; gap: 28px; }
+  .cs__about { max-width: 68ch; padding-right: 0; }
   .cs__row { grid-template-columns: 1fr; gap: 12px; }
   .cs__why { grid-template-columns: 1fr; gap: 24px; }
   .cs__why dd { max-width: 68ch; }
 }
 @media (max-width: 640px) {
   .cs { gap: 16px; }
-  .cs__lead { padding: 12px 0 8px; font-size: 26px; line-height: 34px; }
+  .cs__top { padding: 12px 0 8px; gap: 24px; }
+  .cs__lead { padding-right: 0; font-size: 26px; line-height: 34px; }
   .cs__heading { padding-top: 24px; font-size: 24px; line-height: 32px; }
   .cs__block, .cs__decision { padding: 20px 16px; }
   .cs__decision { gap: 24px; }
