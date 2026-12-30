@@ -39,6 +39,8 @@ window.CASE_STUDIES = {
         more: ['See all KYC screens', 'web', 'KYC']
       }
     ],
-    outcome: null
+    outcome: [
+      'The redesign launched. The company has since expanded further and replaced the website, so the version shown here is no longer online.'
+    ]
   }
 };
