@@ -25,7 +25,7 @@
       title: 'Wikex Exchange',
       accent: '#f9bb3a',
       logo: ['wikex', 476, 106],
-      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam. It covers spot trading, wallets, deposits and identity verification on web and mobile.',
+      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam. This redesign adapts it to an older audience, real-world assets and stricter identity checks.',
       field: 'Trading Platform',
       tabs: [
         { label: 'Web design', slug: 'web', subs: [
@@ -114,7 +114,7 @@
       title: 'VPay Remittance',
       accent: '#ff7a21',
       logo: ['vpay', 433, 192],
-      intro: 'VPay is a mobile app for sending money overseas. It covers the full transfer, from checking the rate to tracking delivery, along with identity verification and the CMS behind it.',
+      intro: 'VPay App is a modern digital money transfer application that supports fast sending and receiving of funds, convenient payments, and easy transaction management on a secure platform. With a user-friendly interface and advanced technology, VPay delivers a smart, convenient, and flexible financial experience for modern digital life.',
       field: 'Remittance App',
       tabs: [
         { label: 'Mobile App', slug: 'mobile', subs: [
@@ -549,7 +549,7 @@
       });
       card.appendChild(why);
       var phones = d.screens.every(function (s) { return s[2] > s[1]; });
-      var row = el('div', 'cs__screens' + (phones ? ' cs__screens--phones' : ''));
+      var row = el('div', 'cs__screens' + (phones ? ' cs__screens--phones' : d.screens.length > 3 ? ' cs__screens--grid' : ''));
       d.screens.forEach(function (s) {
         var fig = el('figure', 'cs__screen' + (s[2] > s[1] ? ' cs__screen--phone' : ''));
         fig.style.setProperty('--ratio', (s[1] / s[2]).toFixed(4));

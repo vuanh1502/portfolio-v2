@@ -7,72 +7,36 @@
      more            [button label, tab slug, sub-tab label] */
 window.CASE_STUDIES = {
   wikex: {
-    lead: 'One exchange, three trading surfaces: fitting the same market into a desktop, a mobile browser and an app.',
+    lead: 'Redesigning a Gen Z crypto exchange for an older audience, real-world assets and stricter identity checks.',
     context: [
-      'Wikex is a centralized crypto exchange built in Vietnam. The design covers the website, its mobile version, a mobile app, a design system and the CMS used by the operations team.',
-      'An exchange has to serve two kinds of moments. Trading is fast and dense: price, depth and order form all matter at once. Moving money and verifying identity are slow and careful: one wrong choice can cost the user their funds or their access.'
+      'Wikex is a crypto exchange built in Vietnam. The first version was made for Gen Z. The company was focused on getting the exchange built, entering it in competitions and attracting users.',
+      'The new version had a different job. The target audience became older, the business expanded into tokenizing real-world assets (RWA), and identity checks had to be stricter. The interface had to show all three.'
     ],
     role: null,
     decisions: [
       {
-        title: 'Trade on a phone without shrinking the desktop',
-        tension: 'On desktop, the pair list, chart, order book, order form and open orders share one screen. A phone cannot hold all of that and stay readable.',
-        choice: 'The mobile site puts reading first. Chart, order book, trades and coin info become tabs, and Buy and Sell stay fixed at the bottom and open the order form as a sheet. The app takes the opposite route: the order form sits next to a live order book, so an order can be priced and placed in one view.',
-        cost: 'On the mobile site, the sheet covers the order book while the user types a price. In the app, the order book stays in view, but the screen is much denser and the text is smaller.',
-        screens: [['spot1-a2', 1496, 999, 'Desktop: everything in view'], ['spot2-a2', 750, 1624, 'Mobile web: read first'], ['spot3-a2', 750, 1624, 'Mobile web: order sheet'], ['app-trade', 772, 2021, 'App: form beside order book']],
+        title: 'Give the brand a color the market does not use',
+        tension: 'The first version was green, and on an exchange green already means buy and price up. On the trading screen, the Deposit button, the Buy button, the links and a rising price all looked alike.',
+        choice: 'The brand moved to amber. On the new trading screen, amber marks Wikex and actions such as Deposit, while green and red are left to the market. The message changed with it: the login page went from \u201cTake Wikex to the future generation\u201d to \u201cCreating the digital asset era\u201d.',
+        cost: 'Amber is light on a white background. It works as a button fill with dark text, but it is weak for small links, which matters more with an older audience.',
+        screens: [['old-spot', 1440, 905, 'Before: brand and market share one green'], ['spot1-a2', 1496, 999, 'After: green and red belong to the market'], ['old-login', 1000, 640, 'Before: the future generation'], ['sign-in1', 1600, 952, 'After: the digital asset era']],
         more: ['See all Spot screens', 'web', 'Spot']
       },
       {
-        title: 'Hide the deposit address until the network is chosen',
-        tension: 'The same coin can move on several networks, and sending it on the wrong one can lose the funds. The address is what users came for, but it is only safe to use once the network is right.',
-        choice: 'Coin, network and address are three steps on one page, and each step opens only after the one before it. The address and QR code appear last, together with the minimum deposit. Recent deposits sit below with their confirmation status.',
-        cost: 'People who deposit often go through the same choices every time before they can copy an address. The flow gives up some speed for safety.',
-        screens: [['dep1-a1', 1600, 1138, 'Step 1: the address is still locked'], ['dep1-a3', 1600, 1138, 'Step 3: address, QR code and status']],
-        more: ['See Deposit and Withdraw', 'web', 'Deposit / Withdraw']
+        title: 'Explain real-world assets before selling the exchange',
+        tension: 'RWA made Wikex more than a place to trade coins, but the idea is abstract, and many visitors may be meeting it for the first time.',
+        choice: 'The landing page answers \u201cWhat is a real-world asset?\u201d right after the opening banner, with examples people already know: property, logistics, energy and carbon credits. It then compares traditional and tokenized assets. Trading appears further down, as one of five products.',
+        cost: 'Someone who only wants to trade has to scroll past an explanation they may not need.',
+        screens: [['rwa-intro', 1652, 770, 'Familiar assets first, technology second'], ['rwa-products', 1460, 1393, 'Trading is one of five products']],
+        more: ['See the full landing page', 'web', 'Overview']
       },
       {
-        title: 'Let desktop users finish KYC on their phone',
-        tension: 'A liveness check needs a working camera and good light. Someone who starts on a desktop may have neither.',
-        choice: 'Verification is split into short steps with a progress bar. At the liveness step, the user can continue on the current device or scan a QR code to switch to a phone. If the check fails, the screen lists what to fix, such as light, glasses or a mask, next to a Try Again button.',
-        cost: 'Short steps mean more screens than one long form, and switching devices adds a handoff in the middle of the flow.',
-        screens: [['kyc-live1', 1600, 952, 'Stay on this device or switch to a phone'], ['kyc-live4', 1600, 952, 'A failed check explains how to fix it']],
+        title: 'Ask for more proof, one thing at a time',
+        tension: 'The first version confirmed an account right after the ID upload and face scan. The new version had to check more, which risks a longer and more tiring form.',
+        choice: 'Verification left the main site layout. The menu is gone, each step sits alone in one card, and a progress bar shows what is left. After the ID and liveness check, users confirm their personal details and address, then see that the request is under review and how long it should take. The option to continue on a phone with a QR code was kept from the first version.',
+        cost: 'Approval is no longer immediate. Users give more information and then wait for a review.',
+        screens: [['old-kyc', 1440, 857, 'Before: verification inside the full site'], ['kyc-doc1', 1600, 952, 'After: one card and a progress bar'], ['kycadv-1', 1652, 1068, 'New: confirm personal details'], ['kycadv-2', 1652, 1068, 'New: under review, with a time estimate']],
         more: ['See all KYC screens', 'web', 'KYC']
-      }
-    ],
-    outcome: null
-  },
-
-  vpay: {
-    lead: 'Sending money home from Korea: making a transfer feel certain before, during and after it leaves.',
-    context: [
-      'VPay is a remittance app for sending money overseas, shown here with the Korea to Vietnam route. The design covers the mobile app, a design system and the CMS used by the operations team.',
-      'The person sending wants three answers: how much will arrive, when, and what happens if something goes wrong. Behind the app, each transfer also passes through identity checks, exchange rates, limits and partner banks.'
-    ],
-    role: null,
-    decisions: [
-      {
-        title: 'Show the rate before asking for an account',
-        tension: 'Overseas transfers require identity verification, so sign-up is unavoidable. But people compare rates before they commit to a service.',
-        choice: 'The first screen opens with a converter: the rate, the amount sent and the amount received, with sign-in placed right below it. Verification comes later, from the profile, with a clear Not Verified Yet status.',
-        cost: 'Someone can see a rate, get ready to send, and only then learn that they need to verify their identity first.',
-        screens: [['send-1', 750, 1624, 'Rate first, sign-in second'], ['profile-a5-1', 750, 1624, 'Verification status'], ['profile-a5-3', 750, 1624, 'Choosing an ID document']],
-        more: ['See Profile and Verification', 'mobile', 'Profile']
-      },
-      {
-        title: 'Slow down the last step on purpose',
-        tension: 'A transfer should be quick, yet a wrong account number or amount is hard to undo once the money has left.',
-        choice: 'The amount, delivery method and payment method each get their own step. The final screen brings everything together with an Edit link on each block, and the transfer is sent with a slide instead of a tap.',
-        cost: 'First-time transfers take more steps. The Send Again shortcut on the home screen gives that time back to people who send to the same recipient.',
-        screens: [['send-4', 750, 1624, 'Fee and arrival time per method'], ['send-5', 750, 1624, 'Payment method'], ['send-6', 750, 1624, 'Review, edit, slide to send']],
-        more: ['See the Send flow', 'mobile', 'Send']
-      },
-      {
-        title: 'One transfer, two levels of detail',
-        tension: 'When a transfer gets stuck, the customer needs reassurance and the operations team needs the cause. The same status screen cannot do both.',
-        choice: 'Customers see three stages: sent, processing, delivered. The CMS shows six, from compliance to settlement, with retry and refund actions and a log of who did what.',
-        cost: 'The customer view does not say why a transfer is delayed, so that question goes to support instead.',
-        screens: [['history-3', 750, 1624, 'Customer: three stages'], ['cms-a5', 1600, 1410, 'Operations: six stages, actions and audit log']],
-        more: ['See all CMS screens', 'cms']
       }
     ],
     outcome: null
