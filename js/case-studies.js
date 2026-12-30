@@ -18,11 +18,15 @@ window.CASE_STUDIES = {
     ],
     decisions: [
       {
-        title: 'Ask for more proof, one thing at a time',
-        tension: 'The first version confirmed an account right after the ID upload and face scan. The new version had to check more, which risks a longer and more tiring form.',
-        choice: 'Verification left the main site layout. The menu is gone, each step sits alone in one card, and a progress bar shows what is left. After the ID and liveness check, users confirm their personal details and address, then see that the request is under review and how long it should take. On the other side, the CMS gives reviewers the submitted details, the ID images and the approve or reject choice on one page.',
-        cost: 'Approval is no longer immediate. Users give more information and then wait for a review.',
-        screens: [['old-kyc', 1440, 857, 'Before: verification inside the full site'], ['kyc-doc1', 1600, 952, 'After: one card and a progress bar'], ['kycadv-2', 1652, 1068, 'New: under review, with a time estimate'], ['kyc-review', 1398, 1190, 'CMS: everything a reviewer needs on one page']],
+        title: 'Verify in two levels, one thing at a time',
+        tension: 'The first version mentioned a second level, but its KYC page offered a person only one flow: choose a document, upload it, scan your face, verified. The new version had to check people more thoroughly, which risks a longer and more tiring form.',
+        choice: 'Verification now has two levels. Primary KYC asks for an ID. Advanced KYC adds facial recognition, and a table shows what each level unlocks before anyone starts. The process also goes further: after the ID and liveness check, users confirm their personal details and address, then a reviewer approves or rejects the request in the CMS. To keep the longer flow easy to follow, the site menu is gone, each step sits in one card and a progress bar shows what is left.',
+        cost: 'Approval is no longer immediate. Users give more information and then wait for a review, so the last screen tells them how long it should take.',
+        screens: [
+          ['old-kyc-start', 1440, 747, 'Before: choose who you are, then one flow'], ['kyc-levels', 1600, 830, 'After: two levels, with what each one unlocks'],
+          ['old-face', 1440, 857, 'Before: face check inside the full site'], ['kyc-live2', 1600, 952, 'After: liveness check in one card, step two of three'],
+          ['old-kyc-done', 1440, 931, 'Before: verified as soon as the flow ends'], ['kycadv-2', 1652, 1068, 'After: sent to a reviewer, with a time estimate']
+        ],
         more: ['See all KYC screens', 'web', 'KYC']
       },
       {
@@ -53,7 +57,7 @@ window.CASE_STUDIES = {
       },
       {
         title: 'Profile: the account first, promotions second',
-        before: 'Referral, Academy and News filled a side column right next to the balance. On the Security page, two different sections had the same title, and almost every button said \u201cChange\u201d.',
+        before: 'Referral, Academy and News filled a side column right next to the balance. On the Security page, two different sections had the same title, and every button in them said \u201cChange\u201d.',
         after: 'The page is one column. The balance takes the full width with its actions, and events sit in a single row below. On the Security page, each section has its own name, and each button says what it does: Change, Disable or Setting.',
         why: 'People open this page to check their account. Nothing competes with the balance now, and the security settings show what is already on.',
         screens: [['old-profile', 1440, 1148, 'Before: promotions beside the balance'], ['profile1-a1', 1600, 1354, 'After: one column, account first']],
