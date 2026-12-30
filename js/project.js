@@ -25,7 +25,7 @@
       title: 'Wikex Exchange',
       accent: '#f9bb3a',
       logo: ['wikex', 476, 106],
-      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam. The UI and branding are designed to be clean, simple, and modern with yellow theme.',
+      intro: 'Wikex Exchange is a centralized cryptocurrency exchange (CEX) built and developed in Vietnam. It covers spot trading, wallets, deposits and identity verification on web and mobile.',
       field: 'Trading Platform',
       tabs: [
         { label: 'Web design', slug: 'web', subs: [
@@ -114,7 +114,7 @@
       title: 'VPay Remittance',
       accent: '#ff7a21',
       logo: ['vpay', 433, 192],
-      intro: 'VPay App is a modern digital money transfer application that supports fast sending and receiving of funds, convenient payments, and easy transaction management on a secure platform. With a user-friendly interface and advanced technology, VPay delivers a smart, convenient, and flexible financial experience for modern digital life.',
+      intro: 'VPay is a mobile app for sending money overseas. It covers the full transfer, from checking the rate to tracking delivery, along with identity verification and the CMS behind it.',
       field: 'Remittance App',
       tabs: [
         { label: 'Mobile App', slug: 'mobile', subs: [
@@ -150,16 +150,16 @@
       title: 'Antarctic Exchange (AX)',
       accent: '#6b7aff',
       logo: ['antarctic', 480, 81],
-      intro: 'Antarctic (AX) is a perpetual futures exchange built for professional traders. Combining institutional-grade execution with on-chain settlement — designed around market integrity and trader-aligned incentives.',
+      intro: 'Antarctic (AX) is a perpetual futures exchange built for professional traders, with on-chain settlement. These screens cover the landing page, the liquidity pool where users earn by providing funds, and the pages for assets, deposits and withdrawals.',
       field: 'Trading Platform',
       tabs: [
-        { label: 'Landing Page', slug: 'landing', sections: [
-          { title: 'About Us', tall: true, items: [['landing', 2814, 11699]] }
-        ] },
-        { label: 'Liquidity Pool & Earn', slug: 'liquidity', img: 'liquidity', size: [3175, 3445] },
-        { label: 'Asset & Order', slug: 'asset-order', sections: [
-          { tabs: true, items: [['asset', 2880, 1622, 'Asset'], ['withdraw', 2880, 2250, 'Withdraw'], ['deposit', 2880, 2274, 'Deposit History']] }
-        ] }
+        { label: 'Selected screens', slug: 'screens', sections: [{ switch: [
+          { label: 'Landing page', tall: ['landing', 2814, 11699] },
+          { label: 'Liquidity pool', imgs: [['liquidity', 3175, 3445]] },
+          { label: 'Asset', imgs: [['asset', 2880, 1622]] },
+          { label: 'Withdraw', imgs: [['withdraw', 2880, 2250]] },
+          { label: 'Deposit history', imgs: [['deposit', 2880, 2274]] }
+        ] }] }
       ]
     },
     {
@@ -168,27 +168,16 @@
       title: 'LPPM Rental',
       accent: '#3444f7',
       logo: ['lppm', 608, 240],
-      intro: 'LPPM Rental is the website of Liberty Place Property Management, a rental service for luxury New York City apartments with no broker fee. Renters can browse apartments and commercial spaces, view the gallery and apply online.',
+      intro: 'LPPM Rental is the website of Liberty Place Property Management, which rents New York City apartments with no broker fee. These screens follow a renter from the homepage to an apartment, a building page and the three-step application, plus the listing for commercial spaces.',
       field: 'Real Estate Website',
       tabs: [
-        { label: 'Landing Page', slug: 'landing', sections: [
-          { title: 'Homepage', tall: true, items: [['home', 1440, 4326]] }
-        ] },
-        { label: 'Apartment Detail', slug: 'apartment-detail', sections: [
-          { title: 'Apartment detail', tall: true, items: [['apt', 1440, 2631]] }
-        ] },
-        { label: 'Apply For Your New Apartment', slug: 'apply', sections: [
-          { title: 'Apply for your new apartment', tall: true, items: [['apply', 1440, 1929]] }
-        ] },
-        { label: 'Commercial', slug: 'commercial', sections: [
-          { title: 'Commercial', tall: true, items: [['commercial', 1440, 1908]] }
-        ] },
-        { label: 'Interested Page', slug: 'interested', sections: [
-          { title: 'Interested page', tall: true, items: [['interested', 1440, 2208]] }
-        ] },
-        { label: 'Gallery', slug: 'gallery', sections: [
-          { title: 'Gallery', tall: true, items: [['gallery', 1440, 1908]] }
-        ] }
+        { label: 'Selected screens', slug: 'screens', sections: [{ switch: [
+          { label: 'Homepage', tall: ['home', 1440, 4326] },
+          { label: 'Apartment detail', tall: ['apt', 1440, 2631] },
+          { label: 'Building page', tall: ['interested', 1440, 2208] },
+          { label: 'Apply', tall: ['apply', 1440, 1929] },
+          { label: 'Commercial', tall: ['commercial', 1440, 1908] }
+        ] }] }
       ]
     }
   ];
@@ -201,6 +190,9 @@
   var index = 0;
   PROJECTS.forEach(function (p, i) { if (p.key === params.get('p')) index = i; });
   var project = PROJECTS[index];
+  // The case study, when there is one, is the first tab
+  var study = (window.CASE_STUDIES || {})[project.key];
+  if (study) project.tabs.unshift({ label: 'Case study', slug: 'case-study', study: study });
   var prev = PROJECTS[(index + PROJECTS.length - 1) % PROJECTS.length];
   var next = PROJECTS[(index + 1) % PROJECTS.length];
 
@@ -473,6 +465,13 @@
           var s = buildStrip({ items: g.items, steps: g.steps, base: sec.base }, g.label);
           body.appendChild(s.strip);
           wireStrip(s.strip, s.figs, nav, null);
+        } else if (g.tall) {
+          nav.replaceChildren();
+          var page = el('div', 'pj-tall');
+          page.tabIndex = 0;
+          page.setAttribute('aria-label', g.label + ', scroll to see the whole page');
+          page.appendChild(shot(g.tall[0], g.tall[1], g.tall[2], project.title + ' — ' + g.label));
+          body.appendChild(page);
         } else {
           nav.replaceChildren();
           g.imgs.forEach(function (im) {
@@ -508,6 +507,68 @@
 
   function reduceMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // Open a tab (and sub-tab) by name, e.g. from a case study link
+  function openTab(slug, sub) {
+    project.tabs.forEach(function (t, i) {
+      if (t.slug !== slug) return;
+      state.tab = i;
+      state.sub = 0;
+      (t.subs || []).forEach(function (s, j) { if (s.label === sub) state.sub = j; });
+    });
+    render();
+    tabsEl.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    tabsEl.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+  }
+
+  function studyBlock(label, paragraphs) {
+    var block = el('section', 'cs__block');
+    block.appendChild(el('h2', 'cs__label', label));
+    var text = el('div', 'cs__text');
+    paragraphs.forEach(function (p) { text.appendChild(el('p', '', p)); });
+    block.appendChild(text);
+    return block;
+  }
+
+  // Context, role, decisions, outcome. Parts without content are left out.
+  function studyView(cs) {
+    var wrap = el('article', 'cs');
+    wrap.appendChild(el('p', 'cs__lead', cs.lead));
+    wrap.appendChild(studyBlock('Context', cs.context));
+    if (cs.role) wrap.appendChild(studyBlock('My role', cs.role));
+    cs.decisions.forEach(function (d) {
+      var card = el('section', 'cs__decision');
+      card.appendChild(el('h2', 'cs__title', d.title));
+      var why = el('dl', 'cs__why');
+      [['The tension', d.tension], ['The choice', d.choice], ['The trade-off', d.cost]].forEach(function (row) {
+        var cell = el('div');
+        cell.appendChild(el('dt', '', row[0]));
+        cell.appendChild(el('dd', '', row[1]));
+        why.appendChild(cell);
+      });
+      card.appendChild(why);
+      var phones = d.screens.every(function (s) { return s[2] > s[1]; });
+      var row = el('div', 'cs__screens' + (phones ? ' cs__screens--phones' : ''));
+      d.screens.forEach(function (s) {
+        var fig = el('figure', 'cs__screen' + (s[2] > s[1] ? ' cs__screen--phone' : ''));
+        fig.style.setProperty('--ratio', (s[1] / s[2]).toFixed(4));
+        fig.appendChild(shot(s[0], s[1], s[2], project.title + ' — ' + s[3]));
+        fig.appendChild(el('figcaption', '', s[3]));
+        row.appendChild(fig);
+      });
+      card.appendChild(row);
+      var more = el('button', 'cs__more', d.more[0]);
+      more.type = 'button';
+      var arrow = el('span', 'pixel-arrow');
+      arrow.setAttribute('aria-hidden', 'true');
+      more.appendChild(arrow);
+      more.addEventListener('click', function () { openTab(d.more[1], d.more[2]); });
+      card.appendChild(more);
+      wrap.appendChild(card);
+    });
+    if (cs.outcome) wrap.appendChild(studyBlock('Outcome', cs.outcome));
+    return wrap;
   }
 
   function render(focusSub) {
@@ -549,7 +610,9 @@
     view.setAttribute('aria-label', project.title + ' — ' + tab.label + (tab.subs ? ', ' + screen.label : ''));
     view.replaceChildren();
 
-    if (screen.sections) {
+    if (tab.study) {
+      view.appendChild(studyView(tab.study));
+    } else if (screen.sections) {
       var pair = null;
       screen.sections.forEach(function (sec) {
         var card = sectionCard(sec, label);
