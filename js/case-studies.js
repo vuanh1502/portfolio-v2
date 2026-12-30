@@ -39,26 +39,19 @@ window.CASE_STUDIES = {
         more: ['See all KYC screens', 'web', 'KYC']
       },
       {
-        title: 'Explain real-world assets before selling the exchange',
-        tension: 'RWA made Wikex more than a place to trade coins, but the old landing page never mentioned it. But the idea is abstract, and many visitors may be meeting it for the first time.',
-        choice: 'The landing page answers \u201cWhat is a real-world asset?\u201d right after the opening banner, with examples people already know: property, logistics, energy and carbon credits. It then compares traditional and tokenized assets. Trading appears further down, as one of five products.',
-        cost: 'Someone who only wants to trade has to scroll past an explanation they may not need.',
-        screens: [['rwa-intro', 1652, 770, 'Familiar assets first, technology second'], ['rwa-compare', 1600, 790, 'Traditional assets next to tokenized ones']],
+        title: 'Landing page: explain Wikex before selling it',
+        tension: 'The old page opened with a startup accelerator and a sign-up reward of 8200 USDT. The products only appeared as the seventh section, one at a time behind five tabs, and real-world assets (RWA) were never mentioned. RWA is also an abstract idea that many visitors may be meeting for the first time.',
+        choice: 'The banner now says what Wikex is: a transparent platform for trading digital assets. Right after it, the page answers \u201cWhat is a real-world asset?\u201d with examples people already know, such as property and logistics, then compares traditional and tokenized assets. All five products follow, visible at once. Seven sections come after the banner, down from eleven.',
+        cost: 'Someone who only wants to trade has to scroll past an explanation they may not need, and rewards no longer greet a new visitor. In return, the page opens with clarity and safety, which suits an older audience better.',
+        screens: [
+          ['old-land-hero', 1440, 718, 'Before: an accelerator and a sign-up reward'], ['land-hero', 1600, 798, 'After: what the platform is, in one line'],
+          ['rwa-intro', 1652, 770, 'New: RWA explained with familiar assets'], ['rwa-compare', 1600, 790, 'New: traditional assets next to tokenized ones'],
+          ['old-land-products', 1200, 820, 'Before: one product at a time, behind tabs'], ['land-products', 1600, 1093, 'After: five products side by side']
+        ],
         more: ['See the full landing page', 'web', 'Overview']
       }
     ],
     changes: [
-      {
-        title: 'Landing page: say what Wikex is first',
-        before: 'The banner promoted a startup accelerator, with a sign-up reward of 8200 USDT right below it. News and fundraising projects came next. The products only appeared as the seventh section, one at a time behind five tabs.',
-        after: 'The banner says what Wikex is: a transparent platform for trading digital assets. The next sections explain RWA and asset security, and then all five products are visible at once. Seven sections follow the banner, down from eleven.',
-        why: 'A new visitor can tell what the company does from the first screens. The page now opens with clarity and safety instead of rewards and campaigns, which suits an older audience better.',
-        screens: [
-          ['old-land-hero', 1440, 718, 'Before: an accelerator and a sign-up reward'], ['land-hero', 1600, 798, 'After: what the platform is, in one line'],
-          ['old-land-products', 1200, 820, 'Before: one product at a time, behind tabs'], ['land-products', 1600, 1093, 'After: five products side by side']
-        ],
-        more: ['See the full landing page', 'web', 'Overview']
-      },
       {
         title: 'Spot: a trading form that explains itself',
         before: 'The Deposit button, the Buy button and a rising price shared one green. Labels sat inside the input fields, next to the numbers. Orders were split across four filters by order type.',
