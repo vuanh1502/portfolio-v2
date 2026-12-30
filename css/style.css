@@ -167,6 +167,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   gap: 10px;
   padding: 4px 16px;
   font: 600 18px/24px var(--f-body);
+  background: var(--br-01);
   color: var(--br-03);
   text-transform: uppercase;
 }
@@ -231,18 +232,13 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 
 /* Project banner: takes the place of the greeting while a folder is pointed at */
 .intro__banner {
-  --size: clamp(280px, min(66svh - 44px, 100vw - 340px), 600px);
+  --size: clamp(280px, min(66svh - 58px, 100vw - 340px), 600px);
   position: absolute;
   left: 50%;
   bottom: calc(100% + 18px);
   width: var(--size);
   height: var(--size);
   margin-left: calc(var(--size) / -2);
-  /* the edge melts into the page, so the white artwork has no visible frame */
-  -webkit-mask: linear-gradient(transparent, #000 5%, #000 95%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-          mask: linear-gradient(transparent, #000 5%, #000 95%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -371,8 +367,8 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   text-transform: uppercase;
   transition: background .2s, color .2s, transform .2s;
 }
-.btn-next:hover,
-.intro__brand:hover { background: var(--br-01); color: var(--br-03); }
+.btn-next:hover { background: var(--br-01); color: var(--br-03); }
+.intro__brand:hover { background: #fff; }
 .intro__tagline { cursor: pointer; color: inherit; transition: background .2s, color .2s; }
 .intro__tagline:hover { background: var(--br-03); color: #fff; border-color: var(--br-03); }
 .btn-next:hover .pixel-arrow { transform: translateX(4px); }
