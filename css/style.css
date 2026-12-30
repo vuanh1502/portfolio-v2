@@ -210,8 +210,8 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 /* Project folders: the main thing on the first screen, three in a row.
    Light artwork on the light intro, in both themes */
 .intro {
-  /* folder width: as wide as three fit, and never taller than the room left under the button */
-  --fw: clamp(220px, min((100vw - 2 * var(--gutter) - 64px) / 3, (100svh - 406px) / .743), 500px);
+  /* folder width; a little smaller on short windows */
+  --fw: clamp(160px, min(14vw, 26svh), 250px);
 }
 .intro__folders {
   z-index: 1;
@@ -219,21 +219,23 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   justify-content: center;
   gap: 32px;
   padding: 0 var(--gutter) 24px;
+  margin-bottom: auto;       /* the greeting and the folders stay together, centred */
 }
 .folder.intro__folder { flex: none; width: var(--fw); }
 .folder.intro__folder { display: block; color: #141414; }
 .folder.intro__folder .folder__art { filter: none; }
-.folder.intro__folder .folder__tags { color: #5c5c5c; }
+.folder.intro__folder .folder__name { font-size: max(12px, 6cqw); }
+.folder.intro__folder .folder__tags { font-size: max(11px, 5cqw); color: #5c5c5c; }
 .folder.intro__folder .art-bar { background: #595959; }
 
 /* Tablet */
 @media (max-width: 1100px) {
-  .intro { --fw: calc((100vw - 2 * var(--gutter) - 40px) / 3); }
+  .intro { --fw: 190px; }
   .intro__folders { gap: 20px; }
 }
 /* Phone: no side details; swipe the row sideways, the next folder peeks in */
 @media (max-width: 640px) {
-  .intro { --fw: min(72vw, 300px); }
+  .intro { --fw: 160px; }
   .intro__side { display: none; }
   .intro__folders {
     justify-content: flex-start;
@@ -251,13 +253,13 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 }
 
 .intro__main {
-  flex: 1;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 0 260px 32px;     /* sides: room for the date and the motto */
+  padding: 0 260px 52px;     /* sides: room for the date and the motto */
 }
 /* ---- Mascot: head 2 by default. On load head 1 spins in 3D and morphs
         into head 2; on hover a magnifying glass shows head 1 enlarged ---- */
@@ -308,7 +310,7 @@ h1, h2, p { margin: 0; font-weight: inherit; }
 }
 /* Paper disc behind head 1 so the robot does not show through the glass */
 .mascot__zoom::before { content: ""; position: absolute; inset: -40%; background: #fff; }
-.mascot.is-peeking { --r: 62px; }
+.mascot.is-peeking { --r: 48px; }
 
 /* Boot: head 1 shows, pixel squares climb up and cover it, then head 2
    appears underneath with a light water ripple (timing lives in main.js) */
@@ -673,15 +675,11 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   --mx: 50%;
   --my: 50%;
   --r: 0px;
-  inset: 16% 1% 25% 9%;        /* between the tab and the project name, so both stay readable */
+  inset: 8% 1% 26% 1%;        /* between the tab and the project name, so both stay readable */
   overflow: hidden;
   pointer-events: none;
-  /* the round window, and every side of the area melts away too */
-  mask:
-    var(--soft-lens),
-    linear-gradient(transparent, #000 10%, #000 88%, transparent),
-    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-composite: intersect;
+  -webkit-mask: var(--soft-lens);
+          mask: var(--soft-lens);
 }
 .folder > .folder__lens { transition: --r .4s cubic-bezier(.2, .8, .2, 1); }
 .folder__lens img {
@@ -692,11 +690,11 @@ h1, h2, p { margin: 0; font-weight: inherit; }
   transform-origin: var(--mx) var(--my);
   transform: scale(1.12);
 }
-.folder.is-peeking .folder__lens { --r: 30cqw; }
-/* a round window whose edge melts away instead of ending in a line */
+.folder.is-peeking .folder__lens { --r: 24cqw; }
+/* a round window, solid inside, with only the last few pixels of its edge softened */
 .folder__lens,
 .mascot__lens {
-  --soft-lens: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 50%, rgba(0, 0, 0, .8) 64%, rgba(0, 0, 0, .3) 82%, transparent 100%);
+  --soft-lens: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 calc(100% - 6px), transparent 100%);
 }
 
 /* Light theme: folder text sits on light art */

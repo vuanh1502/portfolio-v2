@@ -519,10 +519,11 @@
 
     function peek(e) {
       var box = lens.getBoundingClientRect();
-      lens.style.setProperty('--mx', (e.clientX - box.left) + 'px');
-      // stay near the middle vertically, so the window keeps its round shape
-      var y = Math.min(box.height * .62, Math.max(box.height * .42, e.clientY - box.top));
-      lens.style.setProperty('--my', y + 'px');
+      // keep the whole circle inside the folder, clear of the project name
+      var r = folder.clientWidth * .24;
+      var keep = function (v, size) { return Math.max(r, Math.min(size - r, v)) + 'px'; };
+      lens.style.setProperty('--mx', keep(e.clientX - box.left, box.width));
+      lens.style.setProperty('--my', keep(e.clientY - box.top, box.height));
       folder.classList.add('is-peeking');
     }
     function unpeek() { folder.classList.remove('is-peeking'); }
