@@ -1,0 +1,107 @@
+/* Case study tab on the project pages. Content: js/case-studies.js */
+.cs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* Headline left, Context and My role right. The halves match the image pairs in the cards below */
+.cs__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 0 16px; }
+.cs__about { display: flex; flex-direction: column; gap: 24px; margin: 0; padding-right: 33px; }
+.cs__about dt { margin-bottom: 8px; font: 400 14px/20px var(--f-body); color: var(--text-04); }
+.cs__about dd { margin: 0; font: 400 16px/26px var(--f-body); }
+.cs__about dd + dd { margin-top: 12px; }
+.cs__lead {
+  max-width: 24em;
+  padding-right: 24px;
+  font: 600 36px/44px var(--f-display);
+  text-wrap: balance;
+}
+.cs__block {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  background: var(--card-01);
+  border: 1px solid var(--line);
+}
+/* Same three columns as .cs__why, so the text starts on the second one */
+.cs__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cs__row .cs__text { grid-column: span 2; }
+.cs__label { margin: 0; font: 600 20px/28px var(--f-display); }
+.cs__text { display: flex; flex-direction: column; gap: 16px; max-width: 68ch; }
+.cs__text p { font: 400 16px/26px var(--f-body); }
+
+.cs__decision {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  background: var(--card-01);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+}
+/* Opens the before/after part */
+.cs__heading { margin: 0; padding: 40px 0 8px; font: 600 30px/38px var(--f-display); text-wrap: balance; }
+.cs__title { margin: 0; max-width: 26em; font: 600 26px/34px var(--f-display); text-wrap: balance; }
+.cs__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
+/* Decisions: the tension on the left, the choice and its trade-off on the right.
+   The halves match the image pairs below */
+.cs__why--halves { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 24px 16px; }
+.cs__why--halves > :first-child { grid-row: span 2; }
+.cs__why--halves dd { max-width: 62ch; padding-right: 16px; }
+.cs__why dt { margin-bottom: 8px; font: 600 14px/20px var(--f-body); color: var(--text-04); }
+.cs__why dd { margin: 0; font: 400 16px/26px var(--f-body); }
+
+/* Screens in a row share one height: each grows by its own aspect ratio */
+.cs__screens { display: flex; gap: 16px; align-items: flex-start; }
+.cs__screen { flex: var(--ratio) 1 0; min-width: 0; margin: 0; }
+.cs__screens--phones { justify-content: flex-start; }
+.cs__screens--phones .cs__screen { flex: 0 1 300px; }
+/* Decisions, and cards with four or more wide screens, sit two by two, so before and after stay side by side */
+.cs__screens--grid { flex-wrap: wrap; row-gap: 24px; }
+.cs__screens--grid .cs__screen { flex: 0 1 calc(50% - 8px); }
+.cs__screen img { display: block; }
+.cs__screen figcaption { margin-top: 10px; font: 400 14px/20px var(--f-body); color: var(--text-04); }
+
+.cs__more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font: 500 14px/20px var(--f-body);
+  border: 1px solid var(--line-01);
+  transition: color .2s, border-color .2s;
+}
+.cs__more .pixel-arrow { --px: 3px; }
+.cs__more:hover { color: var(--br-03); border-color: currentColor; }
+
+@media (max-width: 1100px) {
+  .cs__top { grid-template-columns: 1fr; gap: 28px; }
+  .cs__about { max-width: 68ch; padding-right: 0; }
+  .cs__row { grid-template-columns: 1fr; gap: 12px; }
+  .cs__row .cs__text { grid-column: auto; }
+  .cs__why { grid-template-columns: 1fr; gap: 24px; }
+  .cs__why--halves { grid-template-rows: none; }
+  .cs__why--halves > :first-child { grid-row: auto; }
+  .cs__why--halves dd { padding-right: 0; }
+  .cs__why dd { max-width: 68ch; }
+}
+@media (max-width: 640px) {
+  .cs { gap: 16px; }
+  .cs__top { padding: 12px 0 8px; gap: 24px; }
+  .cs__lead { padding-right: 0; font-size: 26px; line-height: 34px; }
+  .cs__heading { padding-top: 24px; font-size: 24px; line-height: 32px; }
+  .cs__block, .cs__decision { padding: 20px 16px; }
+  .cs__decision { gap: 24px; }
+  .cs__title { font-size: 22px; line-height: 30px; }
+  /* Wide screens take the full row, phone screens sit two by two */
+  .cs__screens { flex-wrap: wrap; }
+  .cs__screen,
+  .cs__screens--grid .cs__screen { flex: 1 1 100%; }
+  .cs__screen--phone,
+  .cs__screens--phones .cs__screen { flex: 0 1 calc(50% - 8px); }
+}
+
+/* A labelled switch card keeps the same label gap as the other cards */
+.pj-sec--switch > .pj-sec__label { margin-bottom: 0; }
