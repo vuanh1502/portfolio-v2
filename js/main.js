@@ -508,7 +508,14 @@
     bar2.className = 'art-bar art-bar--2';
     art.append(bar1, bar2);
 
-    folder.prepend(art);
+    // a real screen of the project, tucked into the folder
+    var preview = img('assets/folders/previews/' + p + '.webp', 'folder__preview');
+    preview.width = 720;
+    preview.height = 440;
+    var box = document.createElement('span');
+    box.className = 'folder__box';
+    box.append(art, preview);
+    folder.prepend(box);
   });
 
   /* ---------- software tools: violet copy of each logo for light mode hover ---------- */

@@ -353,7 +353,7 @@
     var figs = [];
     function addFigs(parent, items, steps) {
       items.forEach(function (it, i) {
-        var fig = el('figure', 'pj-item');
+        var fig = el('figure', 'pj-item' + (it[2] > it[1] * 1.8 ? ' pj-item--phone' : ''));
         fig.style.setProperty('--w', it[1] / 2 + 'px');
         // base: share one scale with the mobile cards (the widest export fills the card)
         if (opts.base) fig.style.width = it[1] / opts.base * 100 + '%';
@@ -477,6 +477,8 @@
           nav.replaceChildren();
           g.imgs.forEach(function (im) {
             var a = shot(im[0], im[1], im[2], project.title + ' — ' + g.label);
+            a.classList.add('pj-shot--board');
+            a.style.setProperty('--w', im[1] / 2 + 'px');
             // one scale for every screen in the card: the widest export (User Center) fills it
             a.style.width = sec.base ? Math.min(100, im[1] / sec.base * 100) + '%' : '';
             a.style.maxWidth = sec.base ? '' : im[1] / 2 + 'px';
@@ -563,7 +565,7 @@
           view.appendChild(card);
         }
       });
-      view.appendChild(el('p', 'pj-hint', 'Pick a tab, scroll sideways or use the arrows to move between screens. Click a screen to open it at full size.'));
+      view.appendChild(el('p', 'pj-hint', 'Pick a tab, scroll sideways or use the arrows to move between screens. Click or tap a screen to open it at full size and zoom in.'));
     } else if (screen.img) {
       var box = el('section', 'pj-sec pj-sec--img');
       box.setAttribute('aria-label', label);
@@ -573,10 +575,12 @@
         box.appendChild(head);
       }
       var a = shot(screen.img, screen.size[0], screen.size[1], project.title + ' — ' + label + ' screens');
+      a.classList.add('pj-shot--board');
+      a.style.setProperty('--w', screen.size[0] / 2 + 'px');
       if (screen.base) a.style.width = Math.min(100, screen.size[0] / screen.base * 100) + '%';
       box.appendChild(a);
       view.appendChild(box);
-      view.appendChild(el('p', 'pj-hint', 'Click the image to open it at full size.'));
+      view.appendChild(el('p', 'pj-hint', 'Click or tap the image to open it at full size and zoom in.'));
     } else {
       var empty = el('div', 'pj-empty');
       empty.innerHTML = '<strong>Coming soon</strong><span>These screens are still being prepared.</span>';

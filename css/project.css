@@ -358,6 +358,12 @@ button.pj-pill[aria-selected="true"]:hover { color: var(--br-03); }
   .pj-sec__nav { gap: 8px; }
   .pj-arrow { width: 36px; height: 36px; }
   .pj-item figcaption { font-size: 14px; line-height: 20px; }
+  /* Phone screens: one at a time, with the next one peeking in (overrides the shared desktop scale) */
+  .pj-item--phone { width: min(64vw, 300px) !important; max-width: none; }
+  .pj-strip { scroll-snap-type: x mandatory; }
+  /* Boards with several screens in one image: keep each screen readable and scroll sideways */
+  .pj-sec__body, .pj-sec--img { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pj-sec__body > .pj-shot--board, .pj-sec--img > .pj-shot--board { width: calc(var(--w) * .6) !important; max-width: none !important; }
   .pj-sec--switch { gap: 16px; }
   .pj-sec__body { gap: 20px; }
 }
