@@ -26,12 +26,12 @@ window.CASE_STUDIES = {
         more: ['See all sign-in screens', 'web', 'Sign In/Sign Up']
       },
       {
-        title: 'Verify in two levels, one thing at a time',
-        tension: 'The first version mentioned a second level, but its KYC page offered a person only one flow: choose a document, upload it, scan your face, verified. The new version had to check people more thoroughly, which risks a longer and more tiring form.',
-        choice: 'Verification now has two levels, and a table shows what each one unlocks before anyone starts. Primary KYC takes three steps: an ID document, a liveness check, then personal details, employment status and work industry. Advanced KYC adds proof of address with a recent bill or bank statement. Every request then goes to a reviewer in the CMS. To keep the longer flow easy to follow, the site menu is gone, each step sits in one card and a progress bar shows what is left.',
+        title: 'Check people more thoroughly, one step at a time',
+        tension: 'The first version already had two levels, but they checked little: an ID for Primary KYC, then an ID and a face scan for Advanced KYC. The account was verified as soon as the flow ended. The new version had to be stricter, which risks a longer and more tiring form.',
+        choice: 'The two levels stay, but each one asks for more. Primary KYC now takes three steps: an ID document, a liveness check, then personal details, employment status and work industry. Advanced KYC adds proof of address with a recent bill or bank statement. Every request then goes to a reviewer in the CMS. To keep the longer flow easy to follow, the site menu is gone, each step sits in one card and a progress bar shows what is left.',
         cost: 'Approval is no longer immediate. Users give more information and then wait for a review, so the last screen tells them how long it should take.',
         screens: [
-          ['old-kyc-start', 1440, 747, 'Before: choose who you are, then one flow'], ['kyc-levels', 1600, 830, 'After: two levels, with what each one unlocks'],
+          ['old-kyc-levels', 1600, 898, 'Before: Advanced KYC asks for an ID and a face scan'], ['kyc-levels', 1600, 898, 'After: Advanced KYC comes first and asks for proof of address'],
           ['old-face', 1440, 857, 'Before: face check inside the full site'], ['kyc-live2', 1600, 952, 'After: liveness check in one card, step two of three'],
           ['kyc-info2', 1600, 1034, 'New in step three: work details, after personal information'], ['kycadv-w3', 1600, 1034, 'New in Advanced KYC: proof of address'],
           ['old-kyc-done', 1440, 931, 'Before: verified as soon as the flow ends'], ['kycadv-2', 1652, 1068, 'After: sent to a reviewer, with a time estimate']
