@@ -522,12 +522,17 @@
     tabsEl.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
   }
 
-  function studyBlock(label, paragraphs) {
+  // One card holding one or more [label, paragraphs] rows
+  function studyBlock(rows) {
     var block = el('section', 'cs__block');
-    block.appendChild(el('h2', 'cs__label', label));
-    var text = el('div', 'cs__text');
-    paragraphs.forEach(function (p) { text.appendChild(el('p', '', p)); });
-    block.appendChild(text);
+    rows.forEach(function (row) {
+      var line = el('div', 'cs__row');
+      line.appendChild(el('h2', 'cs__label', row[0]));
+      var text = el('div', 'cs__text');
+      row[1].forEach(function (p) { text.appendChild(el('p', '', p)); });
+      line.appendChild(text);
+      block.appendChild(line);
+    });
     return block;
   }
 
@@ -567,8 +572,9 @@
   function studyView(cs) {
     var wrap = el('article', 'cs');
     wrap.appendChild(el('p', 'cs__lead', cs.lead));
-    wrap.appendChild(studyBlock('Context', cs.context));
-    if (cs.role) wrap.appendChild(studyBlock('My role', cs.role));
+    var about = [['Context', cs.context]];
+    if (cs.role) about.push(['My role', cs.role]);
+    wrap.appendChild(studyBlock(about));
     cs.decisions.forEach(function (d) {
       wrap.appendChild(studyCard(d, [['The tension', d.tension], ['The choice', d.choice], ['The trade-off', d.cost]], 'h2'));
     });
@@ -578,7 +584,7 @@
         wrap.appendChild(studyCard(c, [['Before', c.before], ['After', c.after], ['Why it matters', c.why]], 'h3'));
       });
     }
-    if (cs.outcome) wrap.appendChild(studyBlock('Outcome', cs.outcome));
+    if (cs.outcome) wrap.appendChild(studyBlock([['Outcome', cs.outcome]]));
     return wrap;
   }
 

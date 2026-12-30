@@ -1,5 +1,12 @@
 /* Case study tab on the project pages. Content: js/case-studies.js */
-.cs { display: flex; flex-direction: column; gap: 24px; }
+.cs {
+  /* Card text starts on the same line as the Intro text above the tabs:
+     logo 302 + gap 40, minus card border 1, padding 32 and column gap 32 */
+  --cs-col: 277px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 .cs__lead {
   max-width: 24em;
   padding: 24px 0 16px;
@@ -7,13 +14,14 @@
   text-wrap: balance;
 }
 .cs__block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  display: flex;
+  flex-direction: column;
   gap: 32px;
   padding: 32px;
   background: var(--card-01);
   border: 1px solid var(--line);
 }
+.cs__row { display: grid; grid-template-columns: var(--cs-col) minmax(0, 1fr); gap: 32px; }
 .cs__label { margin: 0; font: 600 20px/28px var(--f-display); }
 .cs__text { display: flex; flex-direction: column; gap: 16px; max-width: 68ch; }
 .cs__text p { font: 400 16px/26px var(--f-body); }
@@ -30,7 +38,7 @@
 /* Opens the before/after part */
 .cs__heading { margin: 0; padding: 40px 0 8px; font: 600 30px/38px var(--f-display); text-wrap: balance; }
 .cs__title { margin: 0; max-width: 26em; font: 600 26px/34px var(--f-display); text-wrap: balance; }
-.cs__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
+.cs__why { display: grid; grid-template-columns: var(--cs-col) repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0; }
 .cs__why dt { margin-bottom: 8px; font: 600 14px/20px var(--f-body); color: var(--text-04); }
 .cs__why dd { margin: 0; font: 400 16px/26px var(--f-body); }
 
@@ -59,7 +67,7 @@
 .cs__more:hover { color: var(--br-03); border-color: currentColor; }
 
 @media (max-width: 1100px) {
-  .cs__block { grid-template-columns: 1fr; gap: 16px; }
+  .cs__row { grid-template-columns: 1fr; gap: 12px; }
   .cs__why { grid-template-columns: 1fr; gap: 24px; }
   .cs__why dd { max-width: 68ch; }
 }
