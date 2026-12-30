@@ -508,14 +508,36 @@
     bar2.className = 'art-bar art-bar--2';
     art.append(bar1, bar2);
 
-    // a real screen of the project, tucked into the folder
-    var preview = img('assets/folders/previews/' + p + '.webp', 'folder__preview');
-    preview.width = 720;
-    preview.height = 440;
-    var box = document.createElement('span');
-    box.className = 'folder__box';
-    box.append(art, preview);
-    folder.prepend(box);
+    folder.prepend(art);
+
+    // a real screen of the project, seen only through the soft lens under the pointer
+    var lens = document.createElement('span');
+    lens.className = 'folder__lens';
+    lens.setAttribute('aria-hidden', 'true');
+    lens.append(img('assets/folders/previews/' + p + '.webp', ''));
+    folder.append(lens);
+
+    function peek(e) {
+      var box = lens.getBoundingClientRect();
+      lens.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+      // stay near the middle vertically, so the window keeps its round shape
+      var y = Math.min(box.height * .62, Math.max(box.height * .42, e.clientY - box.top));
+      lens.style.setProperty('--my', y + 'px');
+      folder.classList.add('is-peeking');
+    }
+    function unpeek() { folder.classList.remove('is-peeking'); }
+    folder.addEventListener('pointerenter', peek);
+    folder.addEventListener('pointermove', peek);
+    folder.addEventListener('pointerleave', unpeek);
+    folder.addEventListener('pointercancel', unpeek);
+    // keyboard: the lens opens in the middle
+    folder.addEventListener('focus', function () {
+      if (!folder.matches(':focus-visible')) return;
+      lens.style.removeProperty('--mx');
+      lens.style.removeProperty('--my');
+      folder.classList.add('is-peeking');
+    });
+    folder.addEventListener('blur', unpeek);
   });
 
   /* ---------- software tools: violet copy of each logo for light mode hover ---------- */
