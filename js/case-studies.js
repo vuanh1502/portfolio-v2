@@ -20,7 +20,7 @@ window.CASE_STUDIES = {
       {
         title: 'Redesign the whole interface, not just the colors',
         tension: 'The green version was drawn for Gen Z and did not look professional enough for the new audience. On an exchange, green also means buy and price up, so the Deposit button, the Buy button, the links and a rising price all looked alike. A new color alone would not have fixed the crowded pages behind it.',
-        choice: 'The whole UI changed, from the landing page and login to KYC, trading, profile and wallet. The brand moved to amber, so green and red are left to the market, and the layouts were simplified along the way. The message changed too: the login page went from \u201cTake Wikex to the future generation\u201d to \u201cCreating the digital asset era\u201d.',
+        choice: 'The whole UI changed, from the landing page to KYC and trading. The brand moved to amber, so green and red belong only to the market, and the crowded pages were simplified.',
         cost: 'Every screen had to be redrawn, and people who knew the green version had to learn a new one. Amber is also light on a white background. It works as a button fill with dark text, but it is weak for small links, which matters more with an older audience.',
         screens: [['old-login', 1000, 640, 'Before: the future generation'], ['sign-in1', 1600, 952, 'After: the digital asset era']],
         more: ['See all sign-in screens', 'web', 'Sign In/Sign Up']
@@ -28,7 +28,7 @@ window.CASE_STUDIES = {
       {
         title: 'Check people more thoroughly, one step at a time',
         tension: 'The first version already had two levels, but they checked little: an ID for Primary KYC, then an ID and a face scan for Advanced KYC. The account was verified as soon as the flow ended. The new version had to be stricter, which risks a longer and more tiring form.',
-        choice: 'The two levels stay, but each one asks for more. Primary KYC now takes three steps: an ID document, a liveness check, then personal details, employment status and work industry. Advanced KYC adds proof of address with a recent bill or bank statement. Every request then goes to a reviewer in the CMS. To keep the longer flow easy to follow, the site menu is gone, each step sits in one card and a progress bar shows what is left.',
+        choice: 'The two levels stay, but each asks for more. Primary KYC adds personal and work details after the ID and liveness check. Advanced KYC adds proof of address. A reviewer then checks every request. Each step sits in one card, with a progress bar on top.',
         cost: 'Approval is no longer immediate. Users give more information and then wait for a review, so the last screen tells them how long it should take.',
         screens: [
           ['old-kyc-levels', 1600, 898, 'Before: Advanced KYC asks for an ID and a face scan'], ['kyc-levels', 1600, 898, 'After: Advanced KYC comes first and asks for proof of address'],
@@ -41,7 +41,7 @@ window.CASE_STUDIES = {
       {
         title: 'Landing page: explain Wikex before selling it',
         tension: 'The old page opened with a startup accelerator and a sign-up reward of 8200 USDT. The products only appeared as the seventh section, one at a time behind five tabs, and real-world assets (RWA) were never mentioned. RWA is also an abstract idea that many visitors may be meeting for the first time.',
-        choice: 'The banner now says what Wikex is: a transparent platform for trading digital assets. Right after it, the page answers \u201cWhat is a real-world asset?\u201d with examples people already know, such as property and logistics, then compares traditional and tokenized assets. All five products follow, visible at once. Seven sections come after the banner, down from eleven.',
+        choice: 'The banner says what Wikex is: a transparent platform for trading digital assets. The page then explains RWA with examples people know, such as property and logistics, before showing all five products at once.',
         cost: 'Someone who only wants to trade has to scroll past an explanation they may not need, and rewards no longer greet a new visitor. In return, the page opens with clarity and safety, which suits an older audience better.',
         screens: [
           ['old-land-hero', 1440, 718, 'Before: an accelerator and a sign-up reward'], ['land-hero', 1600, 798, 'After: what the platform is, in one line'],

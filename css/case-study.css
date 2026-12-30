@@ -44,6 +44,11 @@
 .cs__heading { margin: 0; padding: 40px 0 8px; font: 600 30px/38px var(--f-display); text-wrap: balance; }
 .cs__title { margin: 0; max-width: 26em; font: 600 26px/34px var(--f-display); text-wrap: balance; }
 .cs__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
+/* Decisions: the tension on the left, the choice and its trade-off on the right.
+   The halves match the image pairs below */
+.cs__why--halves { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 24px 16px; }
+.cs__why--halves > :first-child { grid-row: span 2; }
+.cs__why--halves dd { max-width: 62ch; padding-right: 16px; }
 .cs__why dt { margin-bottom: 8px; font: 600 14px/20px var(--f-body); color: var(--text-04); }
 .cs__why dd { margin: 0; font: 400 16px/26px var(--f-body); }
 
@@ -52,7 +57,7 @@
 .cs__screen { flex: var(--ratio) 1 0; min-width: 0; margin: 0; }
 .cs__screens--phones { justify-content: flex-start; }
 .cs__screens--phones .cs__screen { flex: 0 1 300px; }
-/* Four wide screens sit two by two, so before and after stay side by side */
+/* Decisions, and cards with four or more wide screens, sit two by two, so before and after stay side by side */
 .cs__screens--grid { flex-wrap: wrap; row-gap: 24px; }
 .cs__screens--grid .cs__screen { flex: 0 1 calc(50% - 8px); }
 .cs__screen img { display: block; }
@@ -77,6 +82,9 @@
   .cs__row { grid-template-columns: 1fr; gap: 12px; }
   .cs__row .cs__text { grid-column: auto; }
   .cs__why { grid-template-columns: 1fr; gap: 24px; }
+  .cs__why--halves { grid-template-rows: none; }
+  .cs__why--halves > :first-child { grid-row: auto; }
+  .cs__why--halves dd { padding-right: 0; }
   .cs__why dd { max-width: 68ch; }
 }
 @media (max-width: 640px) {
