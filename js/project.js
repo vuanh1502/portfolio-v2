@@ -531,42 +531,53 @@
     return block;
   }
 
-  // Context, role, decisions, outcome. Parts without content are left out.
+  // One card: a title, three short columns, the screens and a link to the full set
+  function studyCard(d, rows, level) {
+    var card = el('section', 'cs__decision');
+    card.appendChild(el(level, 'cs__title', d.title));
+    var why = el('dl', 'cs__why');
+    rows.forEach(function (row) {
+      var cell = el('div');
+      cell.appendChild(el('dt', '', row[0]));
+      cell.appendChild(el('dd', '', row[1]));
+      why.appendChild(cell);
+    });
+    card.appendChild(why);
+    var phones = d.screens.every(function (s) { return s[2] > s[1]; });
+    var row = el('div', 'cs__screens' + (phones ? ' cs__screens--phones' : d.screens.length > 3 ? ' cs__screens--grid' : ''));
+    d.screens.forEach(function (s) {
+      var fig = el('figure', 'cs__screen' + (s[2] > s[1] ? ' cs__screen--phone' : ''));
+      fig.style.setProperty('--ratio', (s[1] / s[2]).toFixed(4));
+      fig.appendChild(shot(s[0], s[1], s[2], project.title + ' — ' + s[3]));
+      fig.appendChild(el('figcaption', '', s[3]));
+      row.appendChild(fig);
+    });
+    card.appendChild(row);
+    var more = el('button', 'cs__more', d.more[0]);
+    more.type = 'button';
+    var arrow = el('span', 'pixel-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    more.appendChild(arrow);
+    more.addEventListener('click', function () { openTab(d.more[1], d.more[2]); });
+    card.appendChild(more);
+    return card;
+  }
+
+  // Context, role, decisions, comparisons, outcome. Parts without content are left out.
   function studyView(cs) {
     var wrap = el('article', 'cs');
     wrap.appendChild(el('p', 'cs__lead', cs.lead));
     wrap.appendChild(studyBlock('Context', cs.context));
     if (cs.role) wrap.appendChild(studyBlock('My role', cs.role));
     cs.decisions.forEach(function (d) {
-      var card = el('section', 'cs__decision');
-      card.appendChild(el('h2', 'cs__title', d.title));
-      var why = el('dl', 'cs__why');
-      [['The tension', d.tension], ['The choice', d.choice], ['The trade-off', d.cost]].forEach(function (row) {
-        var cell = el('div');
-        cell.appendChild(el('dt', '', row[0]));
-        cell.appendChild(el('dd', '', row[1]));
-        why.appendChild(cell);
-      });
-      card.appendChild(why);
-      var phones = d.screens.every(function (s) { return s[2] > s[1]; });
-      var row = el('div', 'cs__screens' + (phones ? ' cs__screens--phones' : d.screens.length > 3 ? ' cs__screens--grid' : ''));
-      d.screens.forEach(function (s) {
-        var fig = el('figure', 'cs__screen' + (s[2] > s[1] ? ' cs__screen--phone' : ''));
-        fig.style.setProperty('--ratio', (s[1] / s[2]).toFixed(4));
-        fig.appendChild(shot(s[0], s[1], s[2], project.title + ' — ' + s[3]));
-        fig.appendChild(el('figcaption', '', s[3]));
-        row.appendChild(fig);
-      });
-      card.appendChild(row);
-      var more = el('button', 'cs__more', d.more[0]);
-      more.type = 'button';
-      var arrow = el('span', 'pixel-arrow');
-      arrow.setAttribute('aria-hidden', 'true');
-      more.appendChild(arrow);
-      more.addEventListener('click', function () { openTab(d.more[1], d.more[2]); });
-      card.appendChild(more);
-      wrap.appendChild(card);
+      wrap.appendChild(studyCard(d, [['The tension', d.tension], ['The choice', d.choice], ['The trade-off', d.cost]], 'h2'));
     });
+    if (cs.changes) {
+      wrap.appendChild(el('h2', 'cs__heading', 'Before and after, screen by screen'));
+      cs.changes.forEach(function (c) {
+        wrap.appendChild(studyCard(c, [['Before', c.before], ['After', c.after], ['Why it matters', c.why]], 'h3'));
+      });
+    }
     if (cs.outcome) wrap.appendChild(studyBlock('Outcome', cs.outcome));
     return wrap;
   }

@@ -27,6 +27,8 @@
   border: 1px solid var(--line);
   border-top: 4px solid var(--accent);
 }
+/* Opens the before/after part */
+.cs__heading { margin: 0; padding: 40px 0 8px; font: 600 30px/38px var(--f-display); text-wrap: balance; }
 .cs__title { margin: 0; max-width: 26em; font: 600 26px/34px var(--f-display); text-wrap: balance; }
 .cs__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
 .cs__why dt { margin-bottom: 8px; font: 600 14px/20px var(--f-body); color: var(--text-04); }
@@ -64,6 +66,7 @@
 @media (max-width: 640px) {
   .cs { gap: 16px; }
   .cs__lead { padding: 12px 0 8px; font-size: 26px; line-height: 34px; }
+  .cs__heading { padding-top: 24px; font-size: 24px; line-height: 32px; }
   .cs__block, .cs__decision { padding: 20px 16px; }
   .cs__decision { gap: 24px; }
   .cs__title { font-size: 22px; line-height: 30px; }
