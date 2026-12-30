@@ -792,7 +792,7 @@
   /* ---------- contact tooltips and copy ---------- */
   var CONTACTS = {
     linkedin: { title: 'LinkedIn', value: 'Anh Hue', hint: 'linkedin.com/in/anh-hue · click to open' },
-    behance: { title: 'Behance', value: 'Vũ Anh', hint: null },
+    behance: { title: 'Behance', value: 'Vũ Anh', hint: 'behance.net/vunguyenhue101 · click to open' },
     phone: { title: 'Phone · Zalo', value: '(+84) 83 6337 924', hint: 'Click to copy the number' },
     mail: { title: 'Email', value: 'vunguyenhueanh.gl@gmail.com', hint: 'Click to copy the email' }
   };
