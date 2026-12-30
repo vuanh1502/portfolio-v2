@@ -94,3 +94,6 @@
   .cs__screen--phone,
   .cs__screens--phones .cs__screen { flex: 0 1 calc(50% - 8px); }
 }
+
+/* A labelled switch card keeps the same label gap as the other cards */
+.pj-sec--switch > .pj-sec__label { margin-bottom: 0; }

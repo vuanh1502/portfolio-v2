@@ -67,11 +67,15 @@
             { switch: [
               { label: 'KYC - Document Verification', steps: true, items: [['kyc-doc1', 1600, 952, 'Get verified to secure your account'], ['kyc-doc2', 1600, 952, 'Document Verification'], ['kyc-doc3', 1600, 952, 'Upload your ID document'], ['kyc-doc4', 1600, 952, 'Upload your ID document']] },
               { label: 'KYC - Liveness Check', steps: true, items: [['kyc-live1', 1600, 952, 'Verify with Current Device'], ['kyc-live2', 1600, 952, 'Liveness Check'], ['kyc-live3', 1600, 952, 'Liveness Check Successful'], ['kyc-live4', 1600, 952, 'Liveness Check Unsuccessful']] },
-              { label: 'KYC - Personal Information', steps: true, items: [['kycadv-1', 1652, 1068, 'Confirm Information'], ['kyc-info2', 1600, 1034, 'Employment status'], ['kyc-info3', 1600, 1034, 'Work industry'], ['kycadv-2', 1652, 1068, 'Under Review']] }
+              { label: 'KYC - Personal Information', steps: true, items: [['kycadv-1', 1600, 1034, 'Confirm Information'], ['kyc-info2', 1600, 1034, 'Employment status'], ['kyc-info3', 1600, 1034, 'Work industry'], ['kycadv-2', 1600, 1034, 'Under Review']] },
+              { label: 'KYC - Advanced', steps: true, items: [['kycadv-w0', 1600, 1034, 'Proof of Address'], ['kycadv-w1', 1600, 1034, 'Residential address'], ['kycadv-w2', 1600, 1034, 'Choose a document'], ['kycadv-w3', 1600, 1034, 'Upload your document'], ['kycadv-2', 1600, 1034, 'Under Review']] }
             ] },
-            { label: 'Responsive', tabs: true, items: [['kyc-docr1', 492, 1066, 'Get verified to secure your account'], ['kyc-docr2', 492, 1066, 'Document Verification'], ['kyc-docr3', 492, 1066, 'Upload your ID document'], ['kyc-liver1', 492, 1066, 'Liveness Check'], ['kyc-liver2', 492, 1066, 'Liveness Check Successful'], ['kyc-liver3', 492, 1066, 'Liveness Check Unsuccessful'], ['kyc-infor1', 404, 1066, 'Confirm Information'], ['kyc-infor2', 404, 1066, 'Employment status'], ['kyc-infor3', 404, 1066, 'Work industry']] },
-            { label: 'Advanced KYC - Web', tabs: true, items: [['kycadv-w0', 1600, 1034, 'Proof of Address'], ['kycadv-w1', 1600, 1034, 'Step 1 - Residential address'], ['kycadv-w2', 1600, 1034, 'Step 2 - Choose a document'], ['kycadv-w3', 1600, 1034, 'Step 3 - Upload your document'], ['kycadv-2', 1652, 1068, 'Under Review']] },
-            { label: 'Advanced KYC - Responsive', tabs: true, items: [['kycadv-3', 750, 1624, 'Step 1 - Residential address'], ['kycadv-4', 750, 1624, 'Step 1 - Address filled in'], ['kycadv-5', 750, 1624, 'Step 2 - Choose a document'], ['kycadv-7', 613, 1624, 'Step 3 - Upload your document'], ['kycadv-6', 750, 1624, 'Under Review']] }
+            { label: 'Responsive', switch: [
+              { label: 'KYC - Document Verification', steps: true, items: [['kyc-docr1', 492, 1066, 'Get verified to secure your account'], ['kyc-docr2', 492, 1066, 'Document Verification'], ['kyc-docr3', 492, 1066, 'Upload your ID document']] },
+              { label: 'KYC - Liveness Check', steps: true, items: [['kyc-liver1', 492, 1066, 'Liveness Check'], ['kyc-liver2', 492, 1066, 'Liveness Check Successful'], ['kyc-liver3', 492, 1066, 'Liveness Check Unsuccessful']] },
+              { label: 'KYC - Personal Information', steps: true, items: [['kyc-infor1', 404, 1066, 'Confirm Information'], ['kyc-infor2', 404, 1066, 'Employment status'], ['kyc-infor3', 404, 1066, 'Work industry'], ['kyc-infor4', 404, 1066, 'Under Review']] },
+              { label: 'KYC - Advanced', steps: true, items: [['kycadv-h0', 492, 1066, 'Proof of Address'], ['kycadv-3', 492, 1066, 'Residential address'], ['kycadv-4', 492, 1066, 'Address filled in'], ['kycadv-5', 492, 1066, 'Choose a document'], ['kycadv-7', 402, 1066, 'Upload your document'], ['kycadv-6', 492, 1066, 'Under Review']] }
+            ] }
           ] }
         ] },
         { label: 'Mobile design', slug: 'mobile', subs: [
